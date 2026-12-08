@@ -3,176 +3,425 @@
   "type": "device",
   "name": "Apple iTunes",
   "description": {
-    "en": "iTunes control on PC: playback, pause, volume, current track and playlist",
-    "fr": "Intégration Apple iTunes pour Gladys Assistant.",
-    "de": "Apple iTunes-Integration für Gladys Assistant.",
-    "es": "Integración de Apple iTunes para Gladys Assistant."
+    "en": "Control iTunes on your PC: playback, volume, current track and playlists",
+    "fr": "Pilotez iTunes sur votre PC : lecture, volume, morceau en cours et listes",
+    "de": "iTunes am PC steuern: Wiedergabe, Lautstärke, aktueller Titel, Playlists",
+    "es": "Controle iTunes en tu PC: reproducción, volumen, pista actual y listas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-apple-itunes:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-apple-itunes/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Install the itunes-api server on the Windows PC running iTunes, then enter its address here. Local network only, no account.",
+        "fr": "Installez le serveur itunes-api sur le PC Windows où tourne iTunes, puis indiquez son adresse ici. Réseau local uniquement, sans compte.",
+        "de": "Installieren Sie den itunes-api-Server auf dem Windows-PC mit iTunes und geben Sie hier seine Adresse ein. Nur lokales Netzwerk, kein Konto.",
+        "es": "Instale el servidor itunes-api en el PC con Windows donde corre iTunes e indique aquí su dirección. Solo red local, sin cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/maddox/itunes-api",
+          "label": {
+            "en": "itunes-api server",
+            "fr": "Serveur itunes-api",
+            "de": "itunes-api-Server",
+            "es": "Servidor itunes-api"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Server address",
+        "fr": "Adresse du serveur",
+        "de": "Serveradresse",
+        "es": "Dirección del servidor"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the PC running itunes-api.",
+        "fr": "Adresse IP ou nom d'hôte du PC qui exécute itunes-api.",
+        "de": "IP-Adresse oder Hostname des PCs mit itunes-api.",
+        "es": "Dirección IP o nombre del PC que ejecuta itunes-api."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Port of the itunes-api server (8181 by default).",
+        "fr": "Port du serveur itunes-api (8181 par défaut).",
+        "de": "Port des itunes-api-Servers (standardmäßig 8181).",
+        "es": "Puerto del servidor itunes-api (8181 por defecto)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 8181,
+      "min": 1,
+      "max": 65535
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "track_changed",
+      "label": {
+        "en": "Track changed",
+        "fr": "Morceau changé",
+        "de": "Titel gewechselt",
+        "es": "Pista cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "iTunes started playing another track.",
+        "fr": "iTunes joue un autre morceau.",
+        "de": "iTunes spielt einen anderen Titel.",
+        "es": "iTunes reproduce otra pista."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
         },
         {
-          "key": "target",
+          "key": "artist",
+          "type": "string",
+          "label": {
+            "en": "Artist",
+            "fr": "Artiste",
+            "de": "Interpret",
+            "es": "Artista"
+          }
+        },
+        {
+          "key": "album",
+          "type": "string",
+          "label": {
+            "en": "Album",
+            "fr": "Album",
+            "de": "Album",
+            "es": "Álbum"
+          }
+        }
+      ]
+    },
+    {
+      "key": "playback_changed",
+      "label": {
+        "en": "Playback state changed",
+        "fr": "État de lecture changé",
+        "de": "Wiedergabestatus geändert",
+        "es": "Estado de reproducción cambiado"
+      },
+      "description": {
+        "en": "iTunes started, paused or stopped playing.",
+        "fr": "iTunes a démarré, mis en pause ou arrêté la lecture.",
+        "de": "iTunes hat die Wiedergabe gestartet, pausiert oder gestoppt.",
+        "es": "iTunes inició, pausó o detuvo la reproducción."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
+        },
+        {
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "playing",
+              "label": {
+                "en": "Playing",
+                "fr": "Lecture",
+                "de": "Wiedergabe",
+                "es": "Reproduciendo"
+              }
+            },
+            {
+              "value": "paused",
+              "label": {
+                "en": "Paused",
+                "fr": "En pause",
+                "de": "Pausiert",
+                "es": "En pausa"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêté",
+                "de": "Gestoppt",
+                "es": "Detenido"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "playback_control",
+      "label": {
+        "en": "Control playback",
+        "fr": "Contrôler la lecture",
+        "de": "Wiedergabe steuern",
+        "es": "Controlar la reproducción"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Play, pause, or skip to the next or previous track.",
+        "fr": "Lecture, pause, morceau suivant ou précédent.",
+        "de": "Abspielen, pausieren, nächster oder vorheriger Titel.",
+        "es": "Reproducir, pausar, pista siguiente o anterior."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "command",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Comando"
+          },
+          "required": true,
+          "default": "play",
+          "options": [
+            {
+              "value": "play",
+              "label": {
+                "en": "Play",
+                "fr": "Lecture",
+                "de": "Abspielen",
+                "es": "Reproducir"
+              }
+            },
+            {
+              "value": "pause",
+              "label": {
+                "en": "Pause",
+                "fr": "Pause",
+                "de": "Pause",
+                "es": "Pausa"
+              }
+            },
+            {
+              "value": "next",
+              "label": {
+                "en": "Next track",
+                "fr": "Morceau suivant",
+                "de": "Nächster Titel",
+                "es": "Pista siguiente"
+              }
+            },
+            {
+              "value": "previous",
+              "label": {
+                "en": "Previous track",
+                "fr": "Morceau précédent",
+                "de": "Vorheriger Titel",
+                "es": "Pista anterior"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_volume",
+      "label": {
+        "en": "Set the volume",
+        "fr": "Régler le volume",
+        "de": "Lautstärke einstellen",
+        "es": "Ajustar el volumen"
+      },
+      "description": {
+        "en": "Set the iTunes volume from 0 to 100.",
+        "fr": "Règle le volume d'iTunes de 0 à 100.",
+        "de": "Stellt die iTunes-Lautstärke von 0 bis 100 ein.",
+        "es": "Ajusta el volumen de iTunes de 0 a 100."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Volume (%)",
+            "fr": "Volume (%)",
+            "de": "Lautstärke (%)",
+            "es": "Volumen (%)"
+          },
+          "required": true,
+          "default": 30,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "outputs": [
+        {
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "Volume applied",
+            "fr": "Volume appliqué",
+            "de": "Eingestellte Lautstärke",
+            "es": "Volumen aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "play_playlist",
+      "label": {
+        "en": "Play a playlist",
+        "fr": "Lancer une liste de lecture",
+        "de": "Playlist abspielen",
+        "es": "Reproducir una lista"
+      },
+      "description": {
+        "en": "Start an iTunes playlist, found by its name.",
+        "fr": "Lance une liste de lecture iTunes, trouvée par son nom.",
+        "de": "Startet eine iTunes-Playlist anhand ihres Namens.",
+        "es": "Inicia una lista de iTunes, buscada por su nombre."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "playlist",
+          "type": "string",
+          "label": {
+            "en": "Playlist name",
+            "fr": "Nom de la liste",
+            "de": "Name der Playlist",
+            "es": "Nombre de la lista"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "started",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Playlist started",
+            "fr": "Liste lancée",
+            "de": "Playlist gestartet",
+            "es": "Lista iniciada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "now_playing",
+      "label": {
+        "en": "iTunes now playing",
+        "fr": "iTunes en cours",
+        "de": "iTunes läuft gerade",
+        "es": "iTunes en reproducción"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Current track, state and volume, with playback buttons.",
+        "fr": "Morceau en cours, état et volume, avec boutons de lecture.",
+        "de": "Aktueller Titel, Status und Lautstärke mit Wiedergabetasten.",
+        "es": "Pista actual, estado y volumen, con botones de reproducción."
+      },
+      "icon": "music",
       "action_timeout_seconds": 15
     }
   ]
