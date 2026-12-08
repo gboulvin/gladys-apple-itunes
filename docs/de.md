@@ -1,6 +1,6 @@
 # Apple iTunes
 
-Apple iTunes-Integration für Gladys Assistant.
+iTunes am PC steuern: Wiedergabe, Pause, Lautstärke, aktueller Titel und Playlists.
 
 ## Installation
 
@@ -10,12 +10,22 @@ Apple iTunes-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Die Integration spricht mit dem Server [itunes-api](https://github.com/maddox/itunes-api), der auf dem Windows-PC mit iTunes installiert wird (gleiches Netzwerk wie Gladys, nur lokal, kein Konto).
+
+1. Starten Sie itunes-api auf dem PC (standardmäßig Port 8181).
+2. Geben Sie im Tab **Konfiguration** die Adresse des PCs und den Port ein und speichern Sie.
+3. Klicken Sie auf **Verbindung testen**.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Fügen Sie das Gerät **iTunes** hinzu: Wiedergabestatus, Lautstärke, Stummschaltung, Zurück/Weiter, Titel, Interpret und Album. Gladys fragt es jede Minute ab und aktualisiert es direkt nach jedem Befehl.
+
+## Szenen und Dashboards
+
+- **Auslöser**: _Titel gewechselt_ (Variablen `title`, `artist`, `album`) und _Wiedergabestatus geändert_ (Filter Wiedergabe / Pause / Stopp).
+- **Aktionen**: _Wiedergabe steuern_ (Abspielen, Pause, Weiter, Zurück), _Lautstärke einstellen_ (0-100) und _Playlist abspielen_ (nach Name).
+- **Widget**: _iTunes läuft gerade_ zeigt Status, Titel und Lautstärke mit den Tasten Zurück / Abspielen / Pause / Weiter.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-apple-itunes/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder öffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-apple-itunes/issues).
